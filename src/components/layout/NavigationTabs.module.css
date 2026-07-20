@@ -1,0 +1,25 @@
+.nav {
+  display: flex;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-hover-surface);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.15s;
+}
+
+.tab:hover {
+  background: var(--color-hover-surface);
+}
+
+.active {
+  border-bottom: 2px solid var(--color-text);
+}

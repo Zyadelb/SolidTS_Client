@@ -1,0 +1,33 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.login {
+  color: var(--color-text-on-brand);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+}
+
+.login:hover {
+  background: var(--color-brand-hover);
+}
+
+.register {
+  color: var(--color-text-on-action);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  background: var(--color-action);
+}
+
+.register:hover {
+  background: var(--color-action-hover);
+}

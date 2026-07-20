@@ -1,0 +1,30 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  background: var(--color-hover-surface);
+  border-radius: 99px;
+  padding: 0.2rem;
+  gap: 0.1rem;
+}
+
+.option {
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.option:hover {
+  background: var(--color-surface);
+}
+
+.active {
+  background: var(--color-surface);
+  color: var(--color-text);
+}

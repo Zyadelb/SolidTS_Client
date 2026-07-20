@@ -1,0 +1,92 @@
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.cover {
+  width: 100%;
+  height: 12rem;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.avatarRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ownerStats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.stat {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.stat strong {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.followButton {
+  padding: 0.5rem 1.5rem;
+  border-radius: 99px;
+  border: 1px solid var(--color-action);
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.followButton:hover {
+  background: var(--color-action-hover);
+}
+
+.info {
+  display: flex;
+  padding: 0 0.5rem;
+  margin-right: auto;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fullName {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.username {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  margin: 0;
+}
+
+.bio {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0.25rem 0 0;
+  color: var(--color-text);
+}
