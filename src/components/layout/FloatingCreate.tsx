@@ -18,7 +18,7 @@ export default function FloatingCreate() {
       content: '',
       language: { id: '1', code: 'en', name: 'English' },
       shelfId: undefined,
-      categorization: { categories: [] as any, subcategories: [] },
+      categorization: undefined,
       searchable: true,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),

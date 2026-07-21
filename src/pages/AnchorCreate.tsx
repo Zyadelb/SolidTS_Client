@@ -47,6 +47,7 @@ export default function AnchorCreate() {
   const [pendingShelfChange, setPendingShelfChange] = createSignal<ShelfSummary | undefined>(undefined)
 
   const wordCount = () => (draft()?.content ?? '').trim().split(/\s+/).filter(Boolean).length
+  
 
   const removeCategory = (categoryId: string) => {
     const d = draft()
@@ -118,6 +119,8 @@ export default function AnchorCreate() {
     setError('')
     console.log('Publishing...')
   }
+
+  
 
   return (
     <Show when={!draftError()} fallback={<DraftNotFound />}>
