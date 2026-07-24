@@ -1,47 +1,11 @@
-import { createSignal } from 'solid-js'
-import type { Category } from '../types'
+import { getAllCategories } from '../store/categoryStore'
 import CategoryCard from '../components/categories/CategoryCard'
 import CategoryRow from '../components/categories/CategoryRow'
 import styles from './Categories.module.css'
 
-const MOCK_CATEGORIES: Category[] = [
-  {
-    id: 'c1',
-    name: 'Philosophy',
-    icon: 'landmark',
-    subscriberCount: 1200,
-    isSubscribed: true,
-    subcategories: [
-      { id: 's1', categoryId: 'c1', name: 'Political Philosophy', subscriberCount: 340, subscriptionState: 'inherited', parentCategoryName: 'Philosophy' },
-      { id: 's4', categoryId: 'c1', name: 'Philosophy of Mind', subscriberCount: 210, subscriptionState: 'excluded', parentCategoryName: 'Philosophy' },
-      { id: 's5', categoryId: 'c1', name: 'Ethics', subscriberCount: 480, subscriptionState: 'inherited', parentCategoryName: 'Philosophy' },
-    ],
-  },
-  {
-    id: 'c2',
-    name: 'History',
-    icon: 'book',
-    subscriberCount: 2400,
-    isSubscribed: false,
-    subcategories: [
-      { id: 's2', categoryId: 'c2', name: 'Islamic History', subscriberCount: 560, subscriptionState: 'direct' },
-      { id: 's6', categoryId: 'c2', name: 'Ancient History', subscriberCount: 890 },
-    ],
-  },
-  {
-    id: 'c4',
-    name: 'Physics',
-    icon: 'flask',
-    subscriberCount: 3100,
-    isSubscribed: true,
-    subcategories: [
-      { id: 's3', categoryId: 'c4', name: 'Quantum Mechanics', subscriberCount: 890 },
-    ],
-  },
-]
-
 export default function Categories() {
-  const [categories] = createSignal<Category[]>(MOCK_CATEGORIES)
+  const categoriesAccessor = getAllCategories()
+  const categories = () => categoriesAccessor()
 
   const subscribed = () => categories().filter(c => c.isSubscribed)
 

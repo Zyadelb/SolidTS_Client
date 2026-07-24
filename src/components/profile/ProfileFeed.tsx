@@ -20,7 +20,7 @@ export default function ProfileFeed(props: ProfileFeedProps) {
             ? <AnchorCard anchor={item.data} />
             : <RemarkCard
                 remark={item.data}
-                anchorAuthorId={item.data.anchor?.isDeleted ? '' : (item.data.anchor?.author.id ?? '')}
+                anchorAuthorId={!item.data.anchor ? '' : (item.data.anchor.author.id ?? '')}
               />
         )}
       </For>

@@ -1,5 +1,5 @@
 import { A, useNavigate } from '@solidjs/router'
-import type { ShelfSummary, Category, Subcategory, Categorization } from '../../types'
+import type { ShelfSummary } from '../../types'
 import Avatar from '../ui/Avatar'
 import styles from './ShelfCard.module.css'
 import CategoryTag from '../ui/CategoryTag'
@@ -11,8 +11,6 @@ interface ShelfCardProps {
 
 export default function ShelfCard(props: ShelfCardProps) {
   const navigate = useNavigate()
-
-  const pills = () => buildPills(props.shelf.categorization)
 
   return (
     <article class={styles.card}>
@@ -29,8 +27,8 @@ export default function ShelfCard(props: ShelfCardProps) {
           </A>
         </div>
         <div class={styles.categorySection}>
-          {pills().map(pill => (
-            <CategoryTag category={pill.category} subcategory={pill.subcategory} />
+          {props.shelf.categorization.map(pick => (
+            <CategoryTag category={pick.category} subcategory={pick.subcategory} />
           ))}
         </div>
       </div>
@@ -59,21 +57,3 @@ export default function ShelfCard(props: ShelfCardProps) {
     </article>
   )
 }
-
-function buildPills(categorization: Categorization): { category: Category; subcategory?: Subcategory }[] {
-  const { categories, subcategories } = categorization
-  const result: { category: Category; subcategory?: Subcategory }[] = []
-
-  subcategories.forEach(sub => {
-    const parent = categories.find(c => c.id === sub.categoryId)
-    if (parent) result.push({ category: parent, subcategory: sub })
-  })
-
-  categories.forEach(cat => {
-    const hasSubcategory = subcategories.some(s => s.categoryId === cat.id)
-    if (!hasSubcategory) result.push({ category: cat })
-  })
-
-  return result
-}
-

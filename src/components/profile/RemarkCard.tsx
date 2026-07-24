@@ -47,14 +47,14 @@ export default function RemarkCard(props: RemarkCardProps) {
 
       {props.remark.anchor && (
         <div
-          class={`${styles.anchorEmbed} ${props.remark.anchor.isDeleted ? styles.anchorEmbedDeleted : ''}`}
+          class={`${styles.anchorEmbed} ${!props.remark.anchor ? styles.anchorEmbedDeleted : ''}`}
           onClick={() => {
-            if (!props.remark.anchor?.isDeleted) {
+            if (props.remark.anchor) {
               window.location.href = `/anchor/${props.remark.anchor?.id}`
             }
           }}
         >
-          {props.remark.anchor.isDeleted ? (
+          {!props.remark.anchor ? (
             <p class={styles.anchorEmbedDeletedText}>This anchor is no longer available</p>
           ) : (
             <>
