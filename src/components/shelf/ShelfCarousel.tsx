@@ -1,5 +1,5 @@
 import type { AnchorSummary } from '../../types'
-import AnchorCard from './AnchorCard'
+import AnchorPreviewCard from '../anchor/AnchorPreviewCard'
 import styles from './ShelfCarousel.module.css'
 
 interface ShelfCarouselProps {
@@ -25,7 +25,7 @@ export default function ShelfCarousel(props: ShelfCarouselProps) {
       <div class={styles.track} ref={scrollRef}>
         {props.anchors.map(anchor => (
           <div class={styles.slide}>
-            <AnchorCard anchor={anchor} />
+            <AnchorPreviewCard anchor={anchor} variant="carousel" />
           </div>
         ))}
       </div>

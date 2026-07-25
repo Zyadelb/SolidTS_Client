@@ -1,5 +1,5 @@
 import type { ShelfSummary } from '../../types'
-import ShelfCard from './ShelfCard'
+import ShelfPreviewCard from '../shelf/ShelfPreviewCard'
 import styles from './ProfileShelfCarousel.module.css'
 
 interface ProfileShelfCarouselProps {
@@ -25,7 +25,7 @@ export default function ProfileShelfCarousel(props: ProfileShelfCarouselProps) {
       <div class={styles.track} ref={scrollRef}>
         {props.shelves.map(shelf => (
           <div class={styles.slide}>
-            <ShelfCard shelf={shelf} />
+            <ShelfPreviewCard shelf={shelf} variant="carousel" />
           </div>
         ))}
       </div>

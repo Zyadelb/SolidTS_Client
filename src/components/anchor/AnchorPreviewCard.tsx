@@ -1,18 +1,20 @@
 import { A, useNavigate } from '@solidjs/router'
 import type { AnchorSummary } from '../../types'
 import Avatar from '../ui/Avatar'
-import styles from './AnchorCard.module.css'
 import CategoryTag from '../ui/CategoryTag'
 import { formatDate } from '../../utils/date'
+import styles from './AnchorPreviewCard.module.css'
 
-interface AnchorCardProps {
+interface AnchorPreviewCardProps {
   anchor: AnchorSummary
+  variant?: 'list' | 'carousel'
 }
 
 const PREVIEW_LENGTH = 120
 
-export default function AnchorCard(props: AnchorCardProps) {
+export default function AnchorPreviewCard(props: AnchorPreviewCardProps) {
   const navigate = useNavigate()
+  const variant = () => props.variant ?? 'list'
 
   const preview = () => {
     const words = props.anchor.content.split(/\s+/)
@@ -21,16 +23,14 @@ export default function AnchorCard(props: AnchorCardProps) {
   }
 
   return (
-    <article class={styles.card}>
+    <article class={styles.card} data-variant={variant()}>
       <div class={styles.header}>
         <div class={styles.authorSection}>
           <A href={`/user/${props.anchor.author.username}`} class={styles.authorLink}>
             <Avatar user={props.anchor.author} size="sm" />
             <div class={styles.authorInfo}>
               <span class={styles.fullname}>{props.anchor.author.fullname}</span>
-              <span class={styles.date}>
-                {formatDate(props.anchor.createdAt)}
-              </span>
+              <span class={styles.date}>{formatDate(props.anchor.createdAt)}</span>
             </div>
           </A>
         </div>
@@ -42,15 +42,15 @@ export default function AnchorCard(props: AnchorCardProps) {
       </div>
 
       {props.anchor.shelfId && (
-        <p class={styles.shelfIndicator}>Part of a shelf: <A href={`/shelf/${props.anchor.shelfId}`} class={styles.shelfnavigation}>
-          {props.anchor.shelfTitle}
+        <p class={styles.shelfIndicator}>
+          Part of a shelf:{' '}
+          <A href={`/shelf/${props.anchor.shelfId}`} class={styles.shelfnavigation}>
+            {props.anchor.shelfTitle}
           </A>
-        </p> 
+        </p>
       )}
 
-      <h2 class={styles.title}>
-          {props.anchor.title}
-      </h2>
+      <h2 class={styles.title}>{props.anchor.title}</h2>
 
       <div class={styles.contentWrapper}>
         <p class={styles.content}>{preview()}</p>
@@ -61,10 +61,7 @@ export default function AnchorCard(props: AnchorCardProps) {
         <span class={styles.remarkCount}>
           {props.anchor.remarkCount} {props.anchor.remarkCount === 1 ? 'remark' : 'remarks'}
         </span>
-        <button
-          class={styles.readMore}
-          onClick={() => navigate(`/anchor/${props.anchor.id}`)}
-        >
+        <button class={styles.readMore} onClick={() => navigate(`/anchor/${props.anchor.id}`)}>
           Read more
         </button>
       </div>

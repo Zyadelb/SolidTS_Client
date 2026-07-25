@@ -5,7 +5,7 @@ import styles from './AnchorCard.module.css'
 import CategoryTag from '../ui/CategoryTag'
 import ReactionBar from '../ui/ReactionBar'
 import { formatDate } from '../../utils/date'
-import TextInput from '../remark section/TextInput'
+import TextInput from '../remark/TextInput'
 
 interface AnchorCardProps {
   anchor: Anchor

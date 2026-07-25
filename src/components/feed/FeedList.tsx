@@ -1,7 +1,7 @@
 import { For, Switch, Match } from 'solid-js'
 import type { FeedItem, FeedType } from '../../types'
-import AnchorCard from './AnchorCard'
-import ShelfCard from './ShelfCard'
+import AnchorPreviewCard from '../anchor/AnchorPreviewCard'
+import ShelfPreviewCard from '../shelf/ShelfPreviewCard'
 import styles from './FeedList.module.css'
 import { A } from '@solidjs/router'
 
@@ -57,12 +57,8 @@ export default function FeedList(props: FeedListProps) {
       <For each={props.items}>
         {(item) => (
           item.type === 'anchor'
-            ? <AnchorCard
-                anchor={item.data}
-              />
-            : <ShelfCard
-                shelf={item.data}
-              />
+            ? <AnchorPreviewCard anchor={item.data} variant="list" />
+            : <ShelfPreviewCard shelf={item.data} variant="list" />
         )}
       </For>
 

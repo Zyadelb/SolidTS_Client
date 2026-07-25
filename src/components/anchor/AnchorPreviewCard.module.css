@@ -1,3 +1,4 @@
+/* AnchorPreviewCard.module.css */
 .card {
   background: var(--color-surface);
   border-radius: 12px;
@@ -6,9 +7,23 @@
   flex-direction: column;
   gap: 0.85rem;
   width: 100%;
-  height: 100%;
   box-sizing: border-box;
+}
+
+.card[data-variant="list"] {
+  max-width: 1000px;
+  margin: 0 1.25rem;
+}
+
+.card[data-variant="carousel"] {
+  height: 100%;
   overflow: hidden;
+}
+
+.card[data-variant="carousel"] .contentWrapper {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
 }
 
 .header {
@@ -16,11 +31,6 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-}
-
-.authorSection {
-  display: flex;
-  align-items: flex-start;
 }
 
 .authorLink {
@@ -55,22 +65,13 @@
 
 .categorySection {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
-  align-items: center;
   flex-shrink: 0;
-}
-
-.categoryLine {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
 }
 
 .contentWrapper {
   position: relative;
-  flex: 1;
-  overflow: hidden;
-  min-height: 0;
 }
 
 .content {

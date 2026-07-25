@@ -8,9 +8,14 @@ import styles from './RemarkCard.module.css'
 import { formatDate } from '../../utils/date'
 import TextInput from './TextInput'
 
+// src/components/shared/RemarkCard.tsx
+// same as your remark-section version, plus the anchor-embed block,
+// gated on a `showAnchorContext` prop set by the caller
+
 interface RemarkCardProps {
   remark: Remark
   anchorAuthorId: string
+  showAnchorContext?: boolean   // true on profile feeds, false/omitted on the anchor's own page
   isOwnRemark?: boolean
   onReact?: (type: ReactionType) => void
   onAppendReact?: (appendId: string, type: ReactionType) => void
@@ -44,6 +49,19 @@ export default function RemarkCard(props: RemarkCardProps) {
       </Show>
 
       <p class={styles.content}>{props.remark.content}</p>
+
+      {props.showAnchorContext && props.remark.anchor && (
+        <div class={styles.anchorEmbed} onClick={() => window.location.href = `/anchor/${props.remark.anchor!.id}`}>
+          <div class={styles.anchorEmbedHeader}>
+            <Avatar user={props.remark.anchor.author} size="sm" />
+            <div class={styles.authorInfo}>
+              <span class={styles.fullname}>{props.remark.anchor.author.fullname}</span>
+              <span class={styles.date}>{formatDate(props.remark.anchor.createdAt)}</span>
+            </div>
+          </div>
+          <p class={styles.anchorEmbedContent}>{props.remark.anchor.content}</p>
+        </div>
+      )}
 
       <ReactionBar
         counts={props.remark.reactions}

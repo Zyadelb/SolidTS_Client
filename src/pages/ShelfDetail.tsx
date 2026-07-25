@@ -4,7 +4,7 @@ import { useAuth } from '../context/auth'
 import { getShelf, updateShelfReaction, toggleShelfSubscription } from '../store/shelfStore'
 import ShelfHeader from '../components/shelf/ShelfHeader'
 import ShelfCarousel from '../components/shelf/ShelfCarousel'
-import RemarkSection from '../components/remark section/RemarkSection'
+import RemarkSection from '../components/remark/RemarkSection'
 import styles from './ShelfDetail.module.css'
 
 export default function ShelfDetail() {

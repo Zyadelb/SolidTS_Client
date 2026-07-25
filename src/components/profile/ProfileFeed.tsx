@@ -1,7 +1,7 @@
 import { For } from 'solid-js'
 import type { ProfileFeedItem } from '../../types'
-import AnchorCard from '../feed/AnchorCard'
-import RemarkCard from './RemarkCard'
+import AnchorPreviewCard from '../anchor/AnchorPreviewCard'
+import RemarkCard from '../remark/RemarkCard'
 import styles from './ProfileFeed.module.css'
 
 interface ProfileFeedProps {
@@ -17,7 +17,7 @@ export default function ProfileFeed(props: ProfileFeedProps) {
       <For each={props.items}>
         {(item) => (
           item.type === 'anchor'
-            ? <AnchorCard anchor={item.data} />
+            ? <AnchorPreviewCard anchor={item.data} />
             : <RemarkCard
                 remark={item.data}
                 anchorAuthorId={!item.data.anchor ? '' : (item.data.anchor.author.id ?? '')}

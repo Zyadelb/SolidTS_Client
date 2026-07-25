@@ -3,7 +3,7 @@ import { useParams } from '@solidjs/router'
 import { useAuth } from '../context/auth'
 import type { ReactionType } from '../types'
 import { getAnchor, updateAnchorReaction, updateAnchorAppendReaction } from '../store/anchorStore'
-import RemarkSection from '../components/remark section/RemarkSection'
+import RemarkSection from '../components/remark/RemarkSection'
 import AnchorCard from '../components/anchor/AnchorCard'
 import styles from './AnchorDetail.module.css'
 
