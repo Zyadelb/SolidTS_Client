@@ -45,7 +45,7 @@
   width: 100%;
   padding: 0.75rem;
   border-radius: 99px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: none;
   color: var(--color-text);
   font-size: 0.9rem;
@@ -55,5 +55,5 @@
 }
 
 .loadMore:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }

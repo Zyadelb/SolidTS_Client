@@ -19,9 +19,10 @@ export default function ProfileFeed(props: ProfileFeedProps) {
           item.type === 'anchor'
             ? <AnchorPreviewCard anchor={item.data} />
             : <RemarkCard
-                remark={item.data}
-                anchorAuthorId={!item.data.anchor ? '' : (item.data.anchor.author.id ?? '')}
-              />
+              remark={item.data}
+              mainAuthorId={!item.data.anchor ? '' : (item.data.anchor.author.id ?? '')}
+              showAnchorContext
+            />
         )}
       </For>
 

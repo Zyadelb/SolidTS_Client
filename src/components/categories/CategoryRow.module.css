@@ -27,7 +27,7 @@
 }
 
 .expandButton:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }
 
 .categoryLink {
@@ -45,7 +45,7 @@
 }
 
 .categoryLink:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }
 
 .name {

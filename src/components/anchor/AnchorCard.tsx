@@ -1,11 +1,11 @@
 import { A } from '@solidjs/router'
 import type { Anchor, Append, ReactionType } from '../../types'
-import Avatar from '../ui/Avatar'
+import Byline from '../ui/Byline'
 import styles from './AnchorCard.module.css'
 import CategoryTag from '../ui/CategoryTag'
 import ReactionBar from '../ui/ReactionBar'
 import { formatDate } from '../../utils/date'
-import TextInput from '../remark/TextInput'
+import TextInput from '../ui/TextInput'
 
 interface AnchorCardProps {
   anchor: Anchor
@@ -19,15 +19,7 @@ export default function AnchorCard(props: AnchorCardProps) {
   return (
     <article class={styles.card}>
       <div class={styles.header}>
-        <div class={styles.authorSection}>
-          <A href={`/user/${props.anchor.author.username}`} class={styles.authorLink}>
-            <Avatar user={props.anchor.author} size="sm" />
-            <div class={styles.authorInfo}>
-              <span class={styles.fullname}>{props.anchor.author.fullname}</span>
-              <span class={styles.date}>{formatDate(props.anchor.createdAt)}</span>
-            </div>
-          </A>
-        </div>
+        <Byline user={props.anchor.author} date={props.anchor.createdAt} size='lg'/>
         <div class={styles.categorySection}>
           {props.anchor.categorization.map(pick => (
             <CategoryTag category={pick.category} subcategory={pick.subcategory} />

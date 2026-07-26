@@ -6,7 +6,7 @@
 .tab {
   padding: 0.5rem 1.25rem;
   border-radius: 99px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: none;
   color: var(--color-text);
   font-size: 0.9rem;
@@ -16,7 +16,7 @@
 }
 
 .tab:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }
 
 .active {

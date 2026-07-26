@@ -1,7 +1,7 @@
 .select {
   padding: 0.35rem 0.75rem;
   border-radius: 99px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: 0.85rem;

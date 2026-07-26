@@ -1,0 +1,57 @@
+/* Byline.module.css */
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.container[data-size="lg"] {
+  gap: 0.5rem;
+}
+
+.container[data-size="sm"] {
+  gap: 0.4rem;
+}
+
+.avatarLink,
+.nameLink {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.container[data-size="lg"] .info {
+  gap: 0.2rem;
+}
+
+.container[data-size="sm"] .info {
+  gap: 0.1rem;
+}
+
+.fullname {
+  font-weight: 600;
+}
+
+.container[data-size="lg"] .fullname {
+  font-size: 0.9rem;
+}
+
+.container[data-size="sm"] .fullname {
+  font-size: 0.85rem;
+}
+
+.date {
+  color: var(--color-text);
+  opacity: 0.6;
+}
+
+.container[data-size="lg"] .date {
+  font-size: 0.82rem;
+}
+
+.container[data-size="sm"] .date {
+  font-size: 0.75rem;
+}

@@ -1,8 +1,7 @@
 import { A, useNavigate } from '@solidjs/router'
 import type { AnchorSummary } from '../../types'
-import Avatar from '../ui/Avatar'
+import Byline from '../ui/Byline'
 import CategoryTag from '../ui/CategoryTag'
-import { formatDate } from '../../utils/date'
 import styles from './AnchorPreviewCard.module.css'
 
 interface AnchorPreviewCardProps {
@@ -25,15 +24,7 @@ export default function AnchorPreviewCard(props: AnchorPreviewCardProps) {
   return (
     <article class={styles.card} data-variant={variant()}>
       <div class={styles.header}>
-        <div class={styles.authorSection}>
-          <A href={`/user/${props.anchor.author.username}`} class={styles.authorLink}>
-            <Avatar user={props.anchor.author} size="sm" />
-            <div class={styles.authorInfo}>
-              <span class={styles.fullname}>{props.anchor.author.fullname}</span>
-              <span class={styles.date}>{formatDate(props.anchor.createdAt)}</span>
-            </div>
-          </A>
-        </div>
+        <Byline user={props.anchor.author} date={props.anchor.createdAt} />
         <div class={styles.categorySection}>
           {props.anchor.categorization.map(pick => (
             <CategoryTag category={pick.category} subcategory={pick.subcategory} />

@@ -26,41 +26,21 @@
   min-height: 0;
 }
 
+.card[data-variant="carousel"] .header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.card[data-variant="carousel"] .categorySection {
+  justify-content: flex-start;
+}
+
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-}
-
-.authorLink {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: var(--color-text);
-}
-
-.authorLink:hover .fullname {
-  text-decoration: underline;
-}
-
-.authorInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.fullname {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.date {
-  font-size: 0.75rem;
-  color: var(--color-text);
-  opacity: 0.6;
 }
 
 .categorySection {
@@ -106,7 +86,7 @@
 .readMore {
   padding: 0.4rem 1.25rem;
   border-radius: 99px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: none;
   color: var(--color-text);
   font-size: 0.85rem;
@@ -116,7 +96,7 @@
 }
 
 .readMore:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }
 
 .title {

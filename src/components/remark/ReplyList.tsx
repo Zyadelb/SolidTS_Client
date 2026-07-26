@@ -1,16 +1,14 @@
-import { A } from '@solidjs/router'
 import { createSignal, For, Show } from 'solid-js'
 import { useAuth } from '../../context/auth'
 import type { Remark, ReactionType } from '../../types'
-import Avatar from '../ui/Avatar'
+import Byline from '../ui/Byline'
 import ReactionBar from '../ui/ReactionBar'
 import styles from './ReplyList.module.css'
-import { formatDate } from '../../utils/date'
-import TextInput from './TextInput'
+import TextInput from '../ui/TextInput'
 
 interface ReplyListProps {
   remark: Remark
-  anchorAuthorId: string
+  mainAuthorId: string
   onReplyReact?: (replyId: string, type: ReactionType) => void
   onReplySubmit?: (content: string) => void
 }
@@ -24,7 +22,7 @@ export default function ReplyList(props: ReplyListProps) {
     if (!uid) return false
     // user cannot reply to their own remark if no replies exist yet
     if (uid === props.remark.author.id && count() === 0) return false
-    if (uid === props.anchorAuthorId) return true
+    if (uid === props.mainAuthorId) return true
     if (uid === props.remark.author.id) return true
     if (props.remark.references.some(r => r.author.id === uid)) return true
     return false
@@ -48,13 +46,7 @@ export default function ReplyList(props: ReplyListProps) {
           <For each={props.remark.replies}>
             {(reply) => (
               <div class={styles.reply} id={`reply-${reply.id}`}>
-                <A href={`/user/${reply.author.username}`} class={styles.authorLink}>
-                  <Avatar user={reply.author} size="sm" />
-                  <div class={styles.replyInfo}>
-                    <div class={styles.fullname}>{reply.author.fullname}</div>
-                    <div class={styles.date}>{formatDate(reply.createdAt)}</div>
-                  </div>
-                </A>
+                <Byline user={reply.author} date={reply.createdAt} />
                 <p class={styles.content}>{reply.content}</p>
                 <ReactionBar
                   counts={reply.reactions}

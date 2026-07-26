@@ -7,14 +7,14 @@
   --color-surface: #F1EFEF;
   --color-brand-hover: #43B27E;
   --color-action-hover: #A94F43;
-  --color-hover-surface: #C7B7B7;
+  --color-surface-hover: #C7B7B7;
   --color-text: #2B2A2A;
 }
 
 [data-theme="dark"] {
   --color-page: #1E1D1D;
   --color-surface: #2B2A2A;
-  --color-hover-surface: #554E4E;
+  --color-surface-hover: #554E4E;
   --color-text: #F1EFEF;
 }
 

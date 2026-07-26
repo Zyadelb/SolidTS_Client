@@ -31,7 +31,7 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: 1.4rem;
@@ -44,5 +44,5 @@
 }
 
 .arrow:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }

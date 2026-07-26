@@ -1,11 +1,9 @@
-import { A } from '@solidjs/router'
 import type { Shelf, ReactionType } from '../../types'
 import { useAuth } from '../../context/auth'
-import Avatar from '../ui/Avatar'
+import Byline from '../ui/Byline'
 import CategoryTag from '../ui/CategoryTag'
 import ReactionBar from '../ui/ReactionBar'
 import styles from './ShelfHeader.module.css'
-import { formatDate } from '../../utils/date'
 
 interface ShelfHeaderProps {
   shelf: Shelf
@@ -19,6 +17,10 @@ export default function ShelfHeader(props: ShelfHeaderProps) {
 
   return (
     <div class={styles.header}>
+      <Byline user={props.shelf.author} date={props.shelf.createdAt} size = "lg"/>
+
+      <h1 class={styles.title}>{props.shelf.title}</h1>
+
       <div class={styles.topRow}>
         <div class={styles.pills}>
           {props.shelf.categorization.map(pick => (
@@ -30,17 +32,6 @@ export default function ShelfHeader(props: ShelfHeaderProps) {
             {props.shelf.subscriberCount} {props.shelf.subscriberCount === 1 ? 'subscriber' : 'subscribers'}
           </span>
         )}
-      </div>
-
-      <h1 class={styles.title}>{props.shelf.title}</h1>
-
-      <div class={styles.byLine}>
-        <A href={`/user/${props.shelf.author.username}`} class={styles.authorLink}>
-          <Avatar user={props.shelf.author} size="sm" />
-          <span class={styles.username}>{props.shelf.author.username}</span>
-        </A>
-        <span class={styles.dot}>·</span>
-        <span class={styles.date}>{formatDate(props.shelf.createdAt)}</span>
       </div>
 
       <p class={styles.description}>{props.shelf.description}</p>

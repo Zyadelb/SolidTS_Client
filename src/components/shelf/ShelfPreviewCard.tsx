@@ -1,8 +1,7 @@
-import { A, useNavigate } from '@solidjs/router'
+import { useNavigate } from '@solidjs/router'
 import type { ShelfSummary } from '../../types'
-import Avatar from '../ui/Avatar'
+import Byline from '../ui/Byline'
 import CategoryTag from '../ui/CategoryTag'
-import { formatDate } from '../../utils/date'
 import styles from './ShelfPreviewCard.module.css'
 
 interface ShelfPreviewCardProps {
@@ -17,15 +16,7 @@ export default function ShelfPreviewCard(props: ShelfPreviewCardProps) {
   return (
     <article class={styles.card} data-variant={variant()}>
       <div class={styles.header}>
-        <div class={styles.authorSection}>
-          <A href={`/user/${props.shelf.author.username}`} class={styles.authorLink}>
-            <Avatar user={props.shelf.author} size="sm" />
-            <div class={styles.authorInfo}>
-              <span class={styles.fullname}>{props.shelf.author.fullname}</span>
-              <span class={styles.date}>{formatDate(props.shelf.createdAt)}</span>
-            </div>
-          </A>
-        </div>
+        <Byline user={props.shelf.author} date={props.shelf.createdAt} />
         <div class={styles.categorySection}>
           {props.shelf.categorization.map(pick => (
             <CategoryTag category={pick.category} subcategory={pick.subcategory} />

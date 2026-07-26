@@ -12,7 +12,7 @@
   padding: 0.5rem 0.75rem;
   border-radius: 8px;
   border: none;
-  border-bottom: 2px solid var(--color-hover-surface);
+  border-bottom: 2px solid var(--color-surface-hover);
   background: transparent;
   color: var(--color-text);
   font-size: 0.95rem;
@@ -29,7 +29,7 @@
 .textarea:focus {
   border-bottom-color: var(--color-action);
   background: var(--color-page);
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   border-bottom: 2px solid var(--color-action);
   border-radius: 8px;
 }
@@ -68,7 +68,7 @@
   padding: 0.5rem 0.75rem;
   border-radius: 8px;
   border: none;
-  border-bottom: 2px solid var(--color-hover-surface);
+  border-bottom: 2px solid var(--color-surface-hover);
   background: var(--color-page);
   color: var(--color-text);
   font-size: 0.95rem;
@@ -85,7 +85,7 @@
 .textarea:focus {
   border-bottom-color: var(--color-action);
   background: var(--color-page);
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   border-bottom: 2px solid var(--color-action);
   border-radius: 8px;
 }

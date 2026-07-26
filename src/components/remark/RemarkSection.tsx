@@ -2,7 +2,7 @@ import { useAuth } from '../../context/auth'
 import type { Remark, ReactionType } from '../../types'
 import RemarkCard from './RemarkCard'
 import styles from './RemarkSection.module.css'
-import TextInput from './TextInput'
+import TextInput from '../ui/TextInput'
 
 interface RemarkSectionProps {
   targetId: string
@@ -33,7 +33,7 @@ export default function RemarkSection(props: RemarkSectionProps) {
           {userRemark() ? (
             <RemarkCard
               remark={userRemark()!}
-              anchorAuthorId={props.targetAuthorId}
+              mainAuthorId={props.targetAuthorId}
               isOwnRemark
               onReact={(type) => props.onReact(userRemark()!.id, type)}
               onAppendReact={(id, type) => props.onAppendReact(id, userRemark()!.id, type)}
@@ -55,7 +55,7 @@ export default function RemarkSection(props: RemarkSectionProps) {
         {otherRemarks().map(remark => (
           <RemarkCard
             remark={remark}
-            anchorAuthorId={props.targetAuthorId}
+            mainAuthorId={props.targetAuthorId}
             onReact={(type) => props.onReact(remark.id, type)}
             onAppendReact={(id, type) => props.onAppendReact(id, remark.id, type)}
             onReplySubmit={(content) => props.onReplySubmit(remark.id, content)}

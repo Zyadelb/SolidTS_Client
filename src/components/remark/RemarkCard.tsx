@@ -1,20 +1,15 @@
-import { A } from '@solidjs/router'
 import { createSignal, For, Show } from 'solid-js'
 import type { Remark, ReactionType, RemarkSummary } from '../../types'
-import Avatar from '../ui/Avatar'
 import ReactionBar from '../ui/ReactionBar'
 import ReplyList from './ReplyList'
 import styles from './RemarkCard.module.css'
+import Byline from '../ui/Byline'
 import { formatDate } from '../../utils/date'
-import TextInput from './TextInput'
-
-// src/components/shared/RemarkCard.tsx
-// same as your remark-section version, plus the anchor-embed block,
-// gated on a `showAnchorContext` prop set by the caller
+import TextInput from '../ui/TextInput'
 
 interface RemarkCardProps {
   remark: Remark
-  anchorAuthorId: string
+  mainAuthorId: string
   showAnchorContext?: boolean   // true on profile feeds, false/omitted on the anchor's own page
   isOwnRemark?: boolean
   onReact?: (type: ReactionType) => void
@@ -27,13 +22,7 @@ interface RemarkCardProps {
 export default function RemarkCard(props: RemarkCardProps) {
   return (
     <div class={styles.card} id={`remark-${props.remark.id}`}>
-      <A href={`/user/${props.remark.author.username}`} class={styles.authorLink}>
-        <Avatar user={props.remark.author} size="sm" />
-        <div class={styles.authorInfo}>
-          <span class={styles.fullname}>{props.remark.author.fullname}</span>
-          <span class={styles.date}>{formatDate(props.remark.createdAt)}</span>
-        </div>
-      </A>
+      <Byline user={props.remark.author} date={props.remark.createdAt} />
 
       <Show when={props.remark.references.length > 0}>
         <div class={styles.references}>
@@ -50,16 +39,17 @@ export default function RemarkCard(props: RemarkCardProps) {
 
       <p class={styles.content}>{props.remark.content}</p>
 
-      {props.showAnchorContext && props.remark.anchor && (
-        <div class={styles.anchorEmbed} onClick={() => window.location.href = `/anchor/${props.remark.anchor!.id}`}>
-          <div class={styles.anchorEmbedHeader}>
-            <Avatar user={props.remark.anchor.author} size="sm" />
-            <div class={styles.authorInfo}>
-              <span class={styles.fullname}>{props.remark.anchor.author.fullname}</span>
-              <span class={styles.date}>{formatDate(props.remark.anchor.createdAt)}</span>
-            </div>
-          </div>
-          <p class={styles.anchorEmbedContent}>{props.remark.anchor.content}</p>
+      {props.showAnchorContext && props.remark.context === 'anchor' && props.remark.anchor && (
+        <div class={styles.embed} onClick={() => window.location.href = `/anchor/${props.remark.anchor!.id}`}>
+          <Byline user={props.remark.anchor.author} date={props.remark.anchor.createdAt} />
+          <p class={styles.embedContent}>{props.remark.anchor.content}</p>
+        </div>
+      )}
+
+      {props.showAnchorContext && props.remark.context === 'shelf' && props.remark.shelf && (
+        <div class={styles.embed} onClick={() => window.location.href = `/shelf/${props.remark.shelf!.id}`}>
+          <Byline user={props.remark.shelf.author} date={props.remark.shelf.createdAt} />
+          <p class={styles.embedContent}>{props.remark.shelf.description}</p>
         </div>
       )}
 
@@ -103,7 +93,7 @@ export default function RemarkCard(props: RemarkCardProps) {
 
       <ReplyList
         remark={props.remark}
-        anchorAuthorId={props.anchorAuthorId}
+        mainAuthorId={props.mainAuthorId}
         onReplyReact={props.onReplyReact}
         onReplySubmit={props.onReplySubmit}
       />
@@ -138,13 +128,7 @@ function ReferenceBlock(props: ReferenceBlockProps) {
               class={styles.referenceBody}
               onClick={() => document.getElementById(`remark-${props.reference.id}`)?.scrollIntoView({ behavior: 'smooth' })}
             >
-              <div class={styles.referenceHeader}>
-                <Avatar user={props.reference.author} size="sm" />
-                <div class={styles.referenceInfo}>
-                  <div class={styles.referenceUsername}>{props.reference.author.username}</div>
-                  <div class={styles.referenceDate}>{formatDate(props.reference.createdAt)}</div>
-                </div>
-              </div>
+              <Byline user={props.reference.author} date={props.reference.createdAt} />
               <p class={styles.referenceText}>{props.reference.content}</p>
               {props.reference.appends.length > 0 && (
                 <div class={styles.referenceAppends}>

@@ -3,7 +3,7 @@ import styles from './Avatar.module.css'
 
 interface AvatarProps {
   user: UserSummary
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'lg'
 }
 
 export default function Avatar(props: AvatarProps) {

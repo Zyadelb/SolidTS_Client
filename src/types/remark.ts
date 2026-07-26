@@ -21,10 +21,11 @@ export interface RemarkSummary {
     content: string
 }
 
-export interface Remark extends RemarkSummary {
-    anchor?: AnchorSummary
-    shelf?: ShelfSummary
-    references: RemarkSummary[]  // 0 to 3, deleted ones show as sentinel
+export type Remark = RemarkSummary & (
+    | { context: 'anchor'; anchor?: AnchorSummary; shelf?: never }
+    | { context: 'shelf'; shelf?: ShelfSummary; anchor?: never }
+) & {
+    references: RemarkSummary[]
     reactions: ReactionCounts
     userReaction?: UserReaction
     replies: Reply[]

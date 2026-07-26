@@ -30,7 +30,7 @@
 .titleInput {
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: 1.1rem;
@@ -63,7 +63,7 @@
 .contentArea {
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: 0.95rem;
@@ -117,7 +117,7 @@
 .cancelButton {
   padding: 0.4rem 1.25rem;
   border-radius: 99px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: none;
   color: var(--color-text);
   font-size: 0.85rem;
@@ -126,7 +126,7 @@
 }
 
 .cancelButton:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }
 
 .pills {
@@ -139,7 +139,7 @@
   align-self: flex-start;
   padding: 0.5rem 1.25rem;
   border-radius: 99px;
-  border: 1px solid var(--color-hover-surface);
+  border: 1px solid var(--color-surface-hover);
   background: none;
   color: var(--color-text);
   font-size: 0.85rem;
@@ -149,7 +149,7 @@
 }
 
 .selectButton:hover {
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }
 
 .toggleRow {

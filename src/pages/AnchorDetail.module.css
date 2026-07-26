@@ -14,5 +14,5 @@
 .divider {
   height: 1px;
   width: 100%;
-  background: var(--color-hover-surface);
+  background: var(--color-surface-hover);
 }
