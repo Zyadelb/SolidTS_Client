@@ -1,4 +1,3 @@
-```
 # SolidTS_Client
 
 Front end for a longform social media platform, built with SolidJS, TypeScript and Vite.
@@ -12,4 +11,3 @@ Talks to the Postgres schema in app_server and the Odin server in
 websocket_server for real-time chat and calling.
 
 Run locally: npm install, then npm run dev.
-```
